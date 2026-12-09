@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215044-12F4-GanKimWassersteinWeakLogMajorization57",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(A,B\\) be complex Hermitian positive definite matrices of the same finite size \\(m\\), and let \\(0<t<1\\). Write \\(X\\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2}\\) for the metric geometric mean. The binary Wasserstein mean is\n\\[\nX\\diamond_tY=(1-t)^2X+t^2Y+t(1-t)\\bigl[X(X^{-1}\\#Y)+(X^{-1}\\#Y)X\\bigr].\n\\]\nAll real powers and matrix logarithms are evaluated by spectral functional calculus. For \\(p>0\\), put \\(F_t(p)=(A^p\\diamond_t B^p)^{1/p}\\). Write \\(X\\prec_{\\mathrm{w\\,log}}Y\\) for weak log-majorization, meaning\n\\[\n\\prod_{i=1}^{k}\\lambda_i(X)\\le \\prod_{i=1}^{k}\\lambda_i(Y)\n\\qquad (1\\le k\\le m),\n\\]\nwhere \\(\\lambda_1\\ge\\cdots\\ge\\lambda_m\\) are the eigenvalues in decreasing order.\n\nDoes \\(F_t(p)\\) decrease in weak log-majorization to the log-Euclidean mean as \\(p\\downarrow0\\) for every such \\(m,A,B,t\\)? The conjecture asserts\n\\[\nF_t(p)\\prec_{\\mathrm{w\\,log}} F_t(q)\\quad\\text{for all real }0<p<q,\n\\qquad\n\\lim_{p\\downarrow0}F_t(p)=\\exp((1-t)\\log A+t\\log B).\n\\]",
+          "title": "Gan–Kim Conjecture 5.7 on weak log-majorization monotonicity of Wasserstein power means",
+          "value": "Determines whether the Wasserstein power means converge monotonically in weak log-majorization to their known limit for all positive definite inputs."
+        },
+        "zh": {
+          "statement": "设 \\(A,B\\) 为同一有限阶数 \\(m\\) 的复厄米正定矩阵，且 \\(0<t<1\\)。用 \\(X\\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2}\\) 表示度量几何均值。二元 Wasserstein 均值定义为\n\\[\nX\\diamond_tY=(1-t)^2X+t^2Y+t(1-t)\\bigl[X(X^{-1}\\#Y)+(X^{-1}\\#Y)X\\bigr].\n\\]\n矩阵的实数幂和对数均通过谱函数演算定义。对 \\(p>0\\)，记 \\(F_t(p)=(A^p\\diamond_t B^p)^{1/p}\\)。弱对数主序 \\(X\\prec_{\\mathrm{w\\,log}}Y\\) 指\n\\[\n\\prod_{i=1}^{k}\\lambda_i(X)\\le \\prod_{i=1}^{k}\\lambda_i(Y)\n\\qquad (1\\le k\\le m),\n\\]\n其中 \\(\\lambda_1\\ge\\cdots\\ge\\lambda_m\\) 是按降序排列的本征值。\n\n对所有这样的 \\(m,A,B,t\\)，当 \\(p\\downarrow0\\) 时，\\(F_t(p)\\) 是否按弱对数主序单调递减至对数欧氏均值？猜想断言\n\\[\nF_t(p)\\prec_{\\mathrm{w\\,log}} F_t(q)\\quad\\text{对所有实数 }0<p<q,\n\\qquad\n\\lim_{p\\downarrow0}F_t(p)=\\exp((1-t)\\log A+t\\log B).\n\\]",
+          "title": "关于 Wasserstein 幂均值弱对数主序单调性的 Gan–Kim 猜想 5.7",
+          "value": "判定对任意正定输入，Wasserstein 幂均值趋于已知的对数欧氏均值时，是否具有弱对数主序下的单调性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Luyining Gan",
+          "Sejong Kim"
+        ],
+        "locator": "§5, p. 16, Conjecture 5.7 and the preceding paragraph on removing the hypothesis (5.15) of Theorem 5.6.",
+        "path": "README.md",
+        "prior_credit": "Gan and Kim give a conditional result in Theorem 5.6 under (5.15) and credit the limit formula on p. 15 to J. Hwang and Sejong Kim [16]. The cited TrureTuring declaration refutes Conjecture 5.7 by a two-dimensional failure of its weak log-majorization comparison.",
+        "revision": "7ab40a53b7d6b40f974ea84d3e1302bb20b4749e",
+        "sha256": "82ed0ab44f98d2637e5fa1ad5ee06a7da56b25651dc0e572c5fc15253ea0ecd0"
+      },
+      "state": "preparing",
+      "target_digest": "ca9c49513134df1938e8df9a8207292987d3edcf283f8af8f899486718ac7aab"
+    }
+  }
 }
