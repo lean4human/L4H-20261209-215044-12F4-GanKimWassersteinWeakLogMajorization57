@@ -24,6 +24,30 @@
           "value": "判定对任意正定输入，Wasserstein 幂均值趋于已知的对数欧氏均值时，是否具有弱对数主序下的单调性。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-length prefix is a tautology and the empty dimension has a unique matrix. Weight endpoints and equal exponents are outside the strict binders. The parameter value zero is outside the source filter.",
+        "correspondence": {
+          "conclusion": "The target conjoins that the p-mean is weakly log-majorized by the q-mean with convergence in the matrix topology to the log-Euclidean mean as p decreases toward zero through positive values.",
+          "correspondence": "The README expressions and the Lean fragments agree on the order of matrix products, the spectral powers, the decreasing eigenvalue enumeration, the direction of comparison and the right-hand limit.",
+          "definitions": "Pages 1 through 3 define the positive definite cone, decreasing eigenvalue order, the weak prefix-product inequalities, the metric geometric mean and the binary Wasserstein mean. Page 15 identifies the log-Euclidean limit and its attribution.",
+          "hypotheses": "The target ranges over complex Hermitian positive definite inputs of each finite size and all interior real weights. The comparison has real parameters with 0 < p < q.",
+          "reviewer": "site-review-p0d6ZLtGG0uMAC06N5Uedeuxk-0_Oe5z9qBZadl5Jgc",
+          "scope": "The conjecture has no extra hypothesis (5.15). The Section 3 singular-value question and the question about Proposition 5.2 have their own statements and coordinates. The conjecture places no upper bound on the powers. For universal inputs, comparisons with q at most one also yield the all-positive-powers reading by applying the comparison at p/q and one to A^q and B^q. Positive q-th powers preserve and reflect the leading-eigenvalue-product inequalities.",
+          "source_statement": "The frozen README states Gan and Kim’s Conjecture 5.7 from page 16 of arXiv:2301.07934v4. The immediately preceding question about removing (5.15) identifies the same unconditional conjecture."
+        },
+        "dependencies": "The source audit uses the frozen README and Target.lean and the fixed paper. The target imports Mathlib, with local matrix mean definitions. The separate proof citation uses pinned TrureTuring and is checked by the topic repository CI.",
+        "domains": "Natural dimension, complex square matrices on Fin m, positive definiteness, real weights and exponents, and real eigenvalue products all follow the frozen mathematical statement.",
+        "evidence": {
+          "audit_sha256": "f78e7f51884d93f31278e9a648c455f96d4fa4da0e4419cb231eddb36289adb5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd594e69c50c0240196df07f75887ec278744a5c983cf10625902843ef10538b"
+        },
+        "nonvacuity": "Dimension one with both matrices equal to the identity, an interior weight, and the two exponents one half and one witnesses the inhabited class of hypotheses.",
+        "preparer": "site-publication-7ab40a53b7d6b40f974ea84d3e1302bb20b4749e",
+        "reviewer": "site-review-p0d6ZLtGG0uMAC06N5Uedeuxk-0_Oe5z9qBZadl5Jgc",
+        "source_sha256": "82ed0ab44f98d2637e5fa1ad5ee06a7da56b25651dc0e572c5fc15253ea0ecd0",
+        "target_digest": "ca9c49513134df1938e8df9a8207292987d3edcf283f8af8f899486718ac7aab"
+      },
       "source": {
         "authors": [
           "Luyining Gan",
@@ -35,7 +59,7 @@
         "revision": "7ab40a53b7d6b40f974ea84d3e1302bb20b4749e",
         "sha256": "82ed0ab44f98d2637e5fa1ad5ee06a7da56b25651dc0e572c5fc15253ea0ecd0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ca9c49513134df1938e8df9a8207292987d3edcf283f8af8f899486718ac7aab"
     }
   }
