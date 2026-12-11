@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(A,B\\) be complex Hermitian positive definite matrices of the same finite size \\(m\\), and let \\(0<t<1\\).",
+      "id": "matrix-domain-and-weight",
+      "lean_fragment": "  ∀ (m : ℕ) (A B : Matrix (Fin m) (Fin m) ℂ), A.PosDef → B.PosDef →\n    ∀ t : ℝ, 0 < t → t < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(X\\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2}\\) for the metric geometric mean.",
+      "id": "metric-geometric-mean",
+      "lean_fragment": "noncomputable def GanKim.geometricMean {ι : Type} [Fintype ι] [DecidableEq ι]\n    (A B : Matrix ι ι ℂ) : Matrix ι ι ℂ :=\n  let halfPower := CFC.rpow A (1 / 2 : ℝ)\n  let inverseHalfPower := CFC.rpow A (-1 / 2 : ℝ)\n  halfPower * CFC.rpow (inverseHalfPower * B * inverseHalfPower) (1 / 2 : ℝ) *\n    halfPower",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The binary Wasserstein mean is\n\\[\nX\\diamond_tY=(1-t)^2X+t^2Y+t(1-t)\\bigl[X(X^{-1}\\#Y)+(X^{-1}\\#Y)X\\bigr].",
+      "id": "wasserstein-mean",
+      "lean_fragment": "noncomputable def GanKim.wassersteinMean {m : ℕ}\n    (A B : Matrix (Fin m) (Fin m) ℂ) (t : ℝ) : Matrix (Fin m) (Fin m) ℂ :=\n  let T := GanKim.geometricMean A⁻¹ B\n  ((1 - t) ^ 2) • A + (t ^ 2) • B + (t * (1 - t)) • (A * T + T * A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All real powers and matrix logarithms are evaluated by spectral functional calculus. For \\(p>0\\), put \\(F_t(p)=(A^p\\diamond_t B^p)^{1/p}\\).",
+      "id": "spectral-wasserstein-power",
+      "lean_fragment": "noncomputable def GanKim.powerMean {m : ℕ}\n    (A B : Matrix (Fin m) (Fin m) ℂ) (t p : ℝ) : Matrix (Fin m) (Fin m) ℂ :=\n  GanKim.spectralPower\n    (GanKim.wassersteinMean (GanKim.spectralPower A p) (GanKim.spectralPower B p) t)\n    (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(X\\prec_{\\mathrm{w\\,log}}Y\\) for weak log-majorization, meaning\n\\[\n\\prod_{i=1}^{k}\\lambda_i(X)\\le \\prod_{i=1}^{k}\\lambda_i(Y)\n\\qquad (1\\le k\\le m),\n\\]\nwhere \\(\\lambda_1\\ge\\cdots\\ge\\lambda_m\\) are the eigenvalues in decreasing order.",
+      "id": "weak-log-majorization",
+      "lean_fragment": "def GanKim.weakLogMajorization {m : ℕ} (A B : Matrix (Fin m) (Fin m) ℂ) : Prop :=\n  ∃ hA : A.IsHermitian, ∃ hB : B.IsHermitian, ∀ k : ℕ, k ≤ m →\n    (∏ i : Fin (Fintype.card (Fin m)), if i.val < k then hA.eigenvalues₀ i else 1) ≤\n    (∏ i : Fin (Fintype.card (Fin m)), if i.val < k then hB.eigenvalues₀ i else 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_t(p)\\prec_{\\mathrm{w\\,log}} F_t(q)\\quad\\text{for all real }0<p<q,",
+      "id": "monotonicity-direction",
+      "lean_fragment": "      (∀ p q : ℝ, 0 < p → p < q →\n        GanKim.weakLogMajorization (GanKim.powerMean A B t p) (GanKim.powerMean A B t q)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exp((1-t)\\log A+t\\log B)",
+      "id": "log-euclidean-mean",
+      "lean_fragment": "  cfc Real.exp ((1 - t) • cfc Real.log A + t • cfc Real.log B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{p\\downarrow0}F_t(p)=\\exp((1-t)\\log A+t\\log B).",
+      "id": "right-limit",
+      "lean_fragment": "      Tendsto (fun p : ℝ => GanKim.powerMean A B t p) (𝓝[>] 0)\n        (𝓝 (GanKim.logEuclideanMean t A B))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ab40a53b7d6b40f974ea84d3e1302bb20b4749e",
+  "reading": {
+    "en": {
+      "contribution": "The target makes both parts of the decreasing-convergence notation explicit. It compares leading eigenvalue products for all positive ordered exponents and specifies the matrix limit as the exponent tends to zero from above.",
+      "credit": "Gan and Kim posed Conjecture 5.7 in arXiv:2301.07934v4. They credit the limit formula to Hwang and Kim [16]. The pinned TrureTuring result refutes the conjecture through its monotonicity clause.",
+      "motivation": "Gan and Kim asked whether the Wasserstein power means decrease in weak log-majorization toward the log-Euclidean mean for all positive definite inputs. The paper’s Theorem 5.6 makes an extra assumption on inverse geometric means.",
+      "statement": "Let \\(A,B\\) be complex Hermitian positive definite matrices of the same finite size \\(m\\), and let \\(0<t<1\\). Write \\(X\\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2}\\) for the metric geometric mean. The binary Wasserstein mean is\n\\[\nX\\diamond_tY=(1-t)^2X+t^2Y+t(1-t)\\bigl[X(X^{-1}\\#Y)+(X^{-1}\\#Y)X\\bigr].\n\\]\nAll real powers and matrix logarithms are evaluated by spectral functional calculus. For \\(p>0\\), put \\(F_t(p)=(A^p\\diamond_t B^p)^{1/p}\\). Write \\(X\\prec_{\\mathrm{w\\,log}}Y\\) for weak log-majorization, meaning\n\\[\n\\prod_{i=1}^{k}\\lambda_i(X)\\le \\prod_{i=1}^{k}\\lambda_i(Y)\n\\qquad (1\\le k\\le m),\n\\]\nwhere \\(\\lambda_1\\ge\\cdots\\ge\\lambda_m\\) are the eigenvalues in decreasing order.\n\nDoes \\(F_t(p)\\) decrease in weak log-majorization to the log-Euclidean mean as \\(p\\downarrow0\\) for every such \\(m,A,B,t\\)? The conjecture asserts\n\\[\nF_t(p)\\prec_{\\mathrm{w\\,log}} F_t(q)\\quad\\text{for all real }0<p<q,\n\\qquad\n\\lim_{p\\downarrow0}F_t(p)=\\exp((1-t)\\log A+t\\log B).\n\\]",
+      "title": "Gan–Kim Conjecture 5.7 on weak log-majorization monotonicity of Wasserstein power means"
+    },
+    "zh": {
+      "contribution": "冻结命题展开单调收敛的两个分句。对任意一对严格有序的正实指数比较降序本征值的前缀乘积，并指定指数从右趋于零时的矩阵极限。",
+      "credit": "Gan 和 Kim 在 arXiv:2301.07934v4 提出猜想 5.7，并将极限公式归于 Hwang 和 Kim 的文献 [16]。固定版本的 TrureTuring 声明以单调性反例否证该猜想。",
+      "motivation": "Gan 和 Kim 询问，对任意正定输入，Wasserstein 幂均值是否按弱对数主序递减至对数欧氏均值。论文的定理 5.6 采用了关于逆矩阵之几何均值的附加条件。",
+      "statement": "设 \\(A,B\\) 为同一有限阶数 \\(m\\) 的复厄米正定矩阵，且 \\(0<t<1\\)。用 \\(X\\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2}\\) 表示度量几何均值。二元 Wasserstein 均值定义为\n\\[\nX\\diamond_tY=(1-t)^2X+t^2Y+t(1-t)\\bigl[X(X^{-1}\\#Y)+(X^{-1}\\#Y)X\\bigr].\n\\]\n矩阵的实数幂和对数均通过谱函数演算定义。对 \\(p>0\\)，记 \\(F_t(p)=(A^p\\diamond_t B^p)^{1/p}\\)。弱对数主序 \\(X\\prec_{\\mathrm{w\\,log}}Y\\) 指\n\\[\n\\prod_{i=1}^{k}\\lambda_i(X)\\le \\prod_{i=1}^{k}\\lambda_i(Y)\n\\qquad (1\\le k\\le m),\n\\]\n其中 \\(\\lambda_1\\ge\\cdots\\ge\\lambda_m\\) 是按降序排列的本征值。\n\n对所有这样的 \\(m,A,B,t\\)，当 \\(p\\downarrow0\\) 时，\\(F_t(p)\\) 是否按弱对数主序单调递减至对数欧氏均值？猜想断言\n\\[\nF_t(p)\\prec_{\\mathrm{w\\,log}} F_t(q)\\quad\\text{对所有实数 }0<p<q,\n\\qquad\n\\lim_{p\\downarrow0}F_t(p)=\\exp((1-t)\\log A+t\\log B).\n\\]",
+      "title": "关于 Wasserstein 幂均值弱对数主序单调性的 Gan–Kim 猜想 5.7"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215044-12F4-GanKimWassersteinWeakLogMajorization57",
+  "review_scope": {
+    "boundary_cases": "The zero-length prefix is a tautology and the empty dimension has a unique matrix. Weight endpoints and equal exponents are outside the strict binders. The parameter value zero is outside the source filter.",
+    "correspondence": {
+      "conclusion": "The target conjoins that the p-mean is weakly log-majorized by the q-mean with convergence in the matrix topology to the log-Euclidean mean as p decreases toward zero through positive values.",
+      "correspondence": "The README expressions and the Lean fragments agree on the order of matrix products, the spectral powers, the decreasing eigenvalue enumeration, the direction of comparison and the right-hand limit.",
+      "definitions": "Pages 1 through 3 define the positive definite cone, decreasing eigenvalue order, the weak prefix-product inequalities, the metric geometric mean and the binary Wasserstein mean. Page 15 identifies the log-Euclidean limit and its attribution.",
+      "hypotheses": "The target ranges over complex Hermitian positive definite inputs of each finite size and all interior real weights. The comparison has real parameters with 0 < p < q.",
+      "reviewer": "site-review-p0d6ZLtGG0uMAC06N5Uedeuxk-0_Oe5z9qBZadl5Jgc",
+      "scope": "The conjecture has no extra hypothesis (5.15). The Section 3 singular-value question and the question about Proposition 5.2 have their own statements and coordinates. The conjecture places no upper bound on the powers. For universal inputs, comparisons with q at most one also yield the all-positive-powers reading by applying the comparison at p/q and one to A^q and B^q. Positive q-th powers preserve and reflect the leading-eigenvalue-product inequalities.",
+      "source_statement": "The frozen README states Gan and Kim’s Conjecture 5.7 from page 16 of arXiv:2301.07934v4. The immediately preceding question about removing (5.15) identifies the same unconditional conjecture."
+    },
+    "dependencies": "The source audit uses the frozen README and Target.lean and the fixed paper. The target imports Mathlib, with local matrix mean definitions. The separate proof citation uses pinned TrureTuring and is checked by the topic repository CI.",
+    "domains": "Natural dimension, complex square matrices on Fin m, positive definiteness, real weights and exponents, and real eigenvalue products all follow the frozen mathematical statement.",
+    "nonvacuity": "Dimension one with both matrices equal to the identity, an interior weight, and the two exponents one half and one witnesses the inhabited class of hypotheses.",
+    "preparer": "site-publication-7ab40a53b7d6b40f974ea84d3e1302bb20b4749e",
+    "reviewer": "site-review-p0d6ZLtGG0uMAC06N5Uedeuxk-0_Oe5z9qBZadl5Jgc",
+    "source_sha256": "82ed0ab44f98d2637e5fa1ad5ee06a7da56b25651dc0e572c5fc15253ea0ecd0",
+    "target_digest": "ca9c49513134df1938e8df9a8207292987d3edcf283f8af8f899486718ac7aab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luyining Gan",
+      "Sejong Kim"
+    ],
+    "locator": "§5, p. 16, Conjecture 5.7 and the preceding paragraph on removing the hypothesis (5.15) of Theorem 5.6.",
+    "path": "README.md",
+    "prior_credit": "Gan and Kim give a conditional result in Theorem 5.6 under (5.15) and credit the limit formula on p. 15 to J. Hwang and Sejong Kim [16]. The cited TrureTuring declaration refutes Conjecture 5.7 by a two-dimensional failure of its weak log-majorization comparison.",
+    "revision": "7ab40a53b7d6b40f974ea84d3e1302bb20b4749e",
+    "sha256": "82ed0ab44f98d2637e5fa1ad5ee06a7da56b25651dc0e572c5fc15253ea0ecd0"
+  },
+  "source_digest": "82ed0ab44f98d2637e5fa1ad5ee06a7da56b25651dc0e572c5fc15253ea0ecd0",
+  "sources": {
+    "README.md": {
+      "sha256": "82ed0ab44f98d2637e5fa1ad5ee06a7da56b25651dc0e572c5fc15253ea0ecd0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Filter Topology\nopen scoped MatrixOrder ComplexOrder\n\nnoncomputable def GanKim.spectralPower {ι : Type} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℂ) (p : ℝ) : Matrix ι ι ℂ :=\n  cfc (fun x : ℝ => x ^ p) A\n\nnoncomputable def GanKim.logEuclideanMean {ι : Type} [Fintype ι] [DecidableEq ι]\n    (t : ℝ) (A B : Matrix ι ι ℂ) : Matrix ι ι ℂ :=\n  cfc Real.exp ((1 - t) • cfc Real.log A + t • cfc Real.log B)\n\nopen scoped Matrix.Norms.L2Operator in\nnoncomputable def GanKim.geometricMean {ι : Type} [Fintype ι] [DecidableEq ι]\n    (A B : Matrix ι ι ℂ) : Matrix ι ι ℂ :=\n  let halfPower := CFC.rpow A (1 / 2 : ℝ)\n  let inverseHalfPower := CFC.rpow A (-1 / 2 : ℝ)\n  halfPower * CFC.rpow (inverseHalfPower * B * inverseHalfPower) (1 / 2 : ℝ) *\n    halfPower\n\nnoncomputable def GanKim.wassersteinMean {m : ℕ}\n    (A B : Matrix (Fin m) (Fin m) ℂ) (t : ℝ) : Matrix (Fin m) (Fin m) ℂ :=\n  let T := GanKim.geometricMean A⁻¹ B\n  ((1 - t) ^ 2) • A + (t ^ 2) • B + (t * (1 - t)) • (A * T + T * A)\n\nnoncomputable def GanKim.powerMean {m : ℕ}\n    (A B : Matrix (Fin m) (Fin m) ℂ) (t p : ℝ) : Matrix (Fin m) (Fin m) ℂ :=\n  GanKim.spectralPower\n    (GanKim.wassersteinMean (GanKim.spectralPower A p) (GanKim.spectralPower B p) t)\n    (1 / p)\n\n/-- Compare products of the leading eigenvalues in decreasing order. -/\ndef GanKim.weakLogMajorization {m : ℕ} (A B : Matrix (Fin m) (Fin m) ℂ) : Prop :=\n  ∃ hA : A.IsHermitian, ∃ hB : B.IsHermitian, ∀ k : ℕ, k ≤ m →\n    (∏ i : Fin (Fintype.card (Fin m)), if i.val < k then hA.eigenvalues₀ i else 1) ≤\n    (∏ i : Fin (Fintype.card (Fin m)), if i.val < k then hB.eigenvalues₀ i else 1)\n\n/-- Gan–Kim Conjecture 5.7 on Wasserstein power means. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (A B : Matrix (Fin m) (Fin m) ℂ), A.PosDef → B.PosDef →\n    ∀ t : ℝ, 0 < t → t < 1 →\n      (∀ p q : ℝ, 0 < p → p < q →\n        GanKim.weakLogMajorization (GanKim.powerMean A B t p) (GanKim.powerMean A B t q)) ∧\n      Tendsto (fun p : ℝ => GanKim.powerMean A B t p) (𝓝[>] 0)\n        (𝓝 (GanKim.logEuclideanMean t A B))\n",
+    "state": "preparing",
+    "target_digest": "ca9c49513134df1938e8df9a8207292987d3edcf283f8af8f899486718ac7aab"
+  },
+  "target_id": "proposition"
+}

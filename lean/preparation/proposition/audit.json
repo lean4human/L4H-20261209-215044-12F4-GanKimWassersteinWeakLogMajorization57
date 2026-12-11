@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Weights zero and one are outside the conjecture. Lean also includes dimension zero, where the unique empty matrix makes both assertions trivial.",
+      "clause": "matrix-domain-and-weight",
+      "conclusion": "The common binder scopes over both the comparison and convergence, so each clause applies to the same input data.",
+      "definitions": "Matrices indexed by Fin m over the complex numbers provide the finite square matrices of the paper. Matrix.PosDef enforces Hermitian positive definiteness.",
+      "dependencies": "The representation uses Mathlib complex matrices, finite index types, positive definiteness and the real order.",
+      "hypotheses": "Both matrices satisfy PosDef and share the same dimension. The real weight satisfies 0 < t and t < 1.",
+      "nonvacuity": "In dimension one the identity supplies positive definite inputs and one half is an admissible weight.",
+      "quantifiers": "The binder ranges over every natural dimension, both matrices at that dimension and every real weight in the open unit interval.",
+      "scope_and_credit": "Section 1 defines the complex positive definite cone. Gan and Kim quantify over that cone and interior weights in Conjecture 5.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive scalar inputs the formula specializes to their ordinary geometric mean. In the empty dimension all matrix expressions are unique.",
+      "clause": "metric-geometric-mean",
+      "conclusion": "The middle matrix is X to negative one half times Y times X to negative one half. The outer factors are both X to positive one half.",
+      "definitions": "The CFC powers one half and negative one half form the ordered sandwich with the same positive half power on both outer sides.",
+      "dependencies": "Mathlib supplies matrix inverse, multiplication and CFC.rpow in the operator norm scope used by this definition.",
+      "hypotheses": "For the Wasserstein expression this helper receives an inverse of a positive definite power and another positive definite power, so the powers are defined spectrally.",
+      "nonvacuity": "Two identity inputs are in the positive definite cone and give the identity as their metric geometric mean.",
+      "quantifiers": "The helper takes two square matrices with a common finite index type. Its occurrences in the conjecture use finite complex matrices.",
+      "scope_and_credit": "Page 2 of the paper defines the weighted metric geometric mean and gives the unweighted notation at parameter one half.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the excluded weights zero and one the polynomial formula reduces to its first and second inputs respectively.",
+      "clause": "wasserstein-mean",
+      "conclusion": "The coefficient of X is the square of one minus t, the coefficient of Y is t squared, and the coefficient of the mixed sum is t times one minus t.",
+      "definitions": "The auxiliary transport is X inverse geometric mean Y. It occurs on both sides of X in the sum of the two mixed products.",
+      "dependencies": "The helper depends on the metric geometric mean, matrix multiplication and the real scalar action on complex matrices.",
+      "hypotheses": "The positive definite inputs ensure the transport is positive definite. Interior weights make the associated positive definite congruence factor invertible.",
+      "nonvacuity": "For equal positive definite input matrices the mean returns their common value, so its use on the cone is nonvacuous.",
+      "quantifiers": "For each dimension the binary mean accepts two same-size inputs and the weight t. The conjecture uses weights in the open unit interval.",
+      "scope_and_credit": "Page 3 gives this binary Wasserstein formula for the ordered weights one minus t and t. Equation (4.9) also gives its congruence form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The use of reciprocal p is confined to positive parameter values by the comparison binders and right-neighborhood filter.",
+      "clause": "spectral-wasserstein-power",
+      "conclusion": "The nesting is the Wasserstein mean of both p-th powers followed by the matrix power with exponent one divided by p.",
+      "definitions": "GanKim.spectralPower applies the scalar real-power function by CFC. The powerMean body applies exponent p to each input and exponent reciprocal p to the resulting mean.",
+      "dependencies": "The expression uses the binary mean and cfc of the scalar function x raised to the real exponent, defined in Target.lean.",
+      "hypotheses": "Positive definite inputs have positive spectra. The binary Wasserstein mean preserves positive definiteness for interior weights.",
+      "nonvacuity": "The positive exponents one half and one both meet these parameter conditions on positive definite input matrices.",
+      "quantifiers": "The parameter p is real. The comparison uses positive p and q, and the approach to zero is restricted to positive p.",
+      "scope_and_credit": "Conjecture 5.7 uses this powered Wasserstein expression. The spectral reading agrees with the matrix powers used throughout Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The added k equals zero comparison is equality of empty products. At k equals m all m eigenvalues occur with no padding factors.",
+      "clause": "weak-log-majorization",
+      "conclusion": "The product for the left matrix is at most the product for the right matrix. The full product follows the same inequality as all shorter prefixes.",
+      "definitions": "The decreasing eigenvalue enumeration eigenvalues₀ is zero-indexed. Multiplying its entries at i.val < k with remaining factors equal to one gives the leading product.",
+      "dependencies": "The relation uses Mathlib Hermitian eigenvalue enumeration, finite cardinality and finite products with neutral factor one.",
+      "hypotheses": "The Hermitian witnesses come from positive definiteness of the means under these inputs. Their eigenvalues are real and positive.",
+      "nonvacuity": "For m equals two the definition compares the largest eigenvalues and also the product of both eigenvalues.",
+      "quantifiers": "For each pair of Hermitian outputs of size m the Lean relation compares every natural prefix length k up to and including m.",
+      "scope_and_credit": "Equation (1.1) defines weak log-majorization in this direction for every positive prefix. Ordinary log-majorization also requires equality at the final prefix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal parameters are outside the strict comparison, and comparing an output with itself is reflexive. There is no upper bound on q in the conjecture text.",
+      "clause": "monotonicity-direction",
+      "conclusion": "The p-mean is weakly log-majorized by the q-mean for p less than q. This gives the paper’s decreasing direction as the parameter decreases.",
+      "definitions": "The left and right arguments are the same Wasserstein power mean evaluated at p and q, in that order.",
+      "dependencies": "Both GanKim.powerMean and GanKim.weakLogMajorization are local definitions. The comparison is the first conjunct of the target.",
+      "hypotheses": "The shared input hypotheses remain in force for both parameters. Conjecture 5.7 drops the extra inequality (5.15) from the conditional discussion.",
+      "nonvacuity": "The exponents one half and one form an instance that is explicitly used by the recorded fixed refutation.",
+      "quantifiers": "For fixed dimension, inputs and weight, both parameters range over the reals subject to positive p and strictly larger q.",
+      "scope_and_credit": "The paragraph before Conjecture 5.7 and the conjecture itself pose the same unconditional monotonicity question. The comparison is credited to Gan and Kim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal identity inputs both logarithms vanish and the log-Euclidean mean is the identity.",
+      "clause": "log-euclidean-mean",
+      "conclusion": "The first logarithm carries weight one minus t and the second logarithm carries weight t. The exponential encloses the full sum.",
+      "definitions": "The two matrix logarithms use cfc Real.log. Their weighted Hermitian sum is the argument of the matrix exponential cfc Real.exp.",
+      "dependencies": "The expression uses the real logarithm and exponential in the Mathlib continuous functional calculus for Hermitian matrices.",
+      "hypotheses": "The positive definite spectra make the logarithms well-defined, and the real linear combination of their Hermitian values is Hermitian.",
+      "nonvacuity": "The expression is defined on every pair of positive definite inputs at every admissible weight, including dimension one.",
+      "quantifiers": "This expression is evaluated for the same two inputs and real weight bound in the enclosing proposition.",
+      "scope_and_credit": "The paper writes this log-Euclidean mean explicitly on pages 3, 4 and 15, and uses it as the destination of Conjecture 5.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right-neighborhood filter excludes the value at zero, where the powered expression has a reciprocal parameter.",
+      "clause": "right-limit",
+      "conclusion": "The matrices converge to the log-Euclidean mean. This Tendsto assertion is the second conjunct of the fixed proposition.",
+      "definitions": "The source filter is the right-neighborhood filter of zero, and the target filter is the neighborhood of the log-Euclidean mean.",
+      "dependencies": "This clause uses the matrix topology on a finite-dimensional space, the two local mean definitions and Mathlib Filter.Tendsto.",
+      "hypotheses": "The limit uses the same positive definite inputs and interior weight under the outer binders. The conclusion is unconditional on the power comparisons.",
+      "nonvacuity": "Positive parameters approach zero arbitrarily closely. Finite-dimensional matrix convergence is meaningful for the identity case and for general positive definite inputs.",
+      "quantifiers": "Once dimension, matrices and weight are fixed, the real parameter independently tends to zero from the right.",
+      "scope_and_credit": "Page 15 already credits the limit formula to Hwang and Kim [16]. Page 16 includes that limit in the conjecture’s monotone-convergence assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd594e69c50c0240196df07f75887ec278744a5c983cf10625902843ef10538b",
+  "repository": "lean4human/L4H-20261209-215044-12F4-GanKimWassersteinWeakLogMajorization57",
+  "reviewer_operation": "site-review-p0d6ZLtGG0uMAC06N5Uedeuxk-0_Oe5z9qBZadl5Jgc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clause pairs account for the full conjecture in the frozen README, including both matrix inputs, their weight, all mean and order definitions, every positive ordered exponent comparison, and the right-hand limit. The paper’s page 15 gives the unconditional limit credit to Hwang and Kim [16]. The removal of (5.15) belongs to the version of monotonicity asked on page 16.",
+  "source_digest": "82ed0ab44f98d2637e5fa1ad5ee06a7da56b25651dc0e572c5fc15253ea0ecd0",
+  "target_id": "proposition"
+}
